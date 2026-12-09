@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI Pewarisan Sifat &amp; Bioteknologi - SMP Negeri 10 Jember</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-main: #F4F8FB;
+      --surface: #FFFFFF;
+      --primary: #0F766E;
+      --primary-dark: #115E59;
+      --accent: #D97706;
+      --accent-soft: #FEF3C7;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border: #CBD5E1;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --warn: #B91C1C;
+      --warn-bg: #FEE2E2;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .step-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .step-btn[aria-current="step"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .step-btn:focus-visible,
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 20px auto 48px;
+      padding: 0 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .mascots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .mascot-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .mascot-box.gizi {
+      border-left-color: var(--accent);
+    }
+
+    .mascot-icon {
+      font-size: 1.8rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .mascot-role {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin: 0 0 4px;
+    }
+
+    .mascot-msg {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #FFFFFF;
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .sim-output {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .badge-sim {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #92400E;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .bars {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 160px 1fr 64px;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .bar-track {
+      height: 18px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    .feedback.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid #86EFAC;
+    }
+
+    .feedback.err {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid #FCA5A5;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .save-status {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1 class="brand-title">Pewarisan Sifat &amp; Bioteknologi</h1>
+        <p class="brand-sub" id="schoolHeader">SMP Negeri 10 Jember • Kelas 9 Fase D • IPA</p>
+      </div>
+      <nav class="stepper" aria-label="Babak Pembelajaran" id="stepper"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-label="Identitas Siswa">
+      <div class="identity-grid">
+        <div>
+          <label for="studentName">Nama Siswa</label>
+          <input type="text" id="studentName" placeholder="Tulis nama lengkap" />
+        </div>
+        <div>
+          <label for="studentClass">Kelas / Absen</label>
+          <input type="text" id="studentClass" placeholder="Contoh: 9A / 12" />
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-accent" id="btnPdf">Unduh PDF</button>
+          <button type="button" class="btn btn-outline" id="btnReset">Reset Isian</button>
+          <span class="save-status" id="saveStatus">Tersimpan otomatis</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="mascots" aria-label="Pendamping Belajar">
+      <div class="mascot-box">
+        <div class="mascot-icon" aria-hidden="true">🩺</div>
+        <div>
+          <p class="mascot-role" id="docName">Dokter Genetika</p>
+          <p class="mascot-msg" id="docMsg"></p>
+        </div>
+      </div>
+      <div class="mascot-box gizi">
+        <div class="mascot-icon" aria-hidden="true">🥗</div>
+        <div>
+          <p class="mascot-role" id="nutriName">Ahli Gizi Pangan Lokal</p>
+          <p class="mascot-msg" id="nutriMsg"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BABAK 1: PEMANTIK -->
+    <section class="card stage-panel" data-stage="0" id="stage-0">
+      <h2 id="s0Title"></h2>
+      <p id="s0Phenomenon"></p>
+      <p><strong id="s0Question"></strong></p>
+      <label for="prediksiInput">Prediksi Awal Kamu</label>
+      <textarea id="prediksiInput" placeholder="Tuliskan dugaanmu sebelum melakukan simulasi..."></textarea>
+      <div class="nav-footer">
+        <span class="save-status">Langkah 1 dari 5: Pemantik</span>
+        <button type="button" class="btn btn-primary" data-next="1">Lanjut ke Eksplorasi →</button>
+      </div>
+    </section>
+
+    <!-- BABAK 2: EKSPLORASI -->
+    <section class="card stage-panel hidden" data-stage="1" id="stage-1">
+      <h2 id="s1Title"></h2>
+      <p id="s1Desc"></p>
+
+      <div class="sim-controls">
+        <div>
+          <label for="parentA">Induk 1 (Genotipe)</label>
+          <select id="parentA">
+            <option value="Bb">Bb (Heterozigot - ciri dominan)</option>
+            <option value="BB">BB (Homozigot dominan)</option>
+            <option value="bb">bb (Homozigot resesif)</option>
+          </select>
+        </div>
+        <div>
+          <label for="parentB">Induk 2 (Genotipe)</label>
+          <select id="parentB">
+            <option value="Bb">Bb (Heterozigot - ciri dominan)</option>
+            <option value="BB">BB (Homozigot dominan)</option>
+            <option value="bb">bb (Homozigot resesif)</option>
+          </select>
+        </div>
+        <div>
+          <label for="sampleSize">Jumlah Sampel Uji (n)</label>
+          <select id="sampleSize">
+            <option value="10">10 individu (sampel kecil)</option>
+            <option value="40" selected>40 individu (sampel sedang)</option>
+            <option value="100">100 individu (sampel besar)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="btnRunSim">Jalankan Simulasi Persilangan</button>
+
+      <div class="sim-output" aria-live="polite">
+        <span class="badge-sim" id="simBadge">Data Simulasi (Peluang Acak)</span>
+        <div id="simSummary">Tekan tombol "Jalankan Simulasi Persilangan" untuk melihat hasil keturunan.</div>
+        <div class="bars" id="simBars"></div>
+        <svg id="simSvg" viewBox="0 0 420 70" width="100%" height="70" role="img" aria-label="Diagram alur pewarisan alel">
+          <rect x="8" y="14" width="115" height="42" rx="8" fill="#E6FFFA" stroke="#0F766E" stroke-width="2" />
+          <text x="65" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Induk → Gamet</text>
+          <line x1="128" y1="35" x2="156" y2="35" stroke="#0F766E" stroke-width="2.5" />
+          <rect x="160" y="14" width="110" height="42" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+          <text x="215" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Pembuahan</text>
+          <line x1="275" y1="35" x2="303" y2="35" stroke="#0F766E" stroke-width="2.5" />
+          <rect x="307" y="14" width="105" height="42" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2" />
+          <text x="359" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Fenotipe F1</text>
+        </svg>
+      </div>
+
+      <div class="nav-footer">
+        <button type="button" class="btn btn-outline" data-next="0">← Kembali</button>
+        <button type="button" class="btn btn-primary" data-next="2">Lanjut ke Penjelasan →</button>
+      </div>
+    </section>
+
+    <!-- BABAK 3: PENJELASAN KONSEP -->
+    <section class="card stage-panel hidden" data-stage="2" id="stage-2">
+      <h2>Penjelasan Konsep &amp; Pelurusan Miskonsepsi</h2>
+      <div id="conceptBlocks"></div>
+      <div class="nav-footer">
+        <button type="button" class="btn btn-outline" data-next="1">← Kembali</button>
+        <button type="button" class="btn btn-primary" data-next="3">Lanjut ke Penerapan →</button>
+      </div>
+    </section>
+
+    <!-- BABAK 4: PENERAPAN -->
+    <section class="card stage-panel hidden" data-stage="3" id="stage-3">
+      <h2>Penerapan: Kasus Genetika &amp; Pangan Lokal</h2>
+      <div id="challengeContainer"></div>
+      <div class="nav-footer">
+        <button type="button" class="btn btn-outline" data-next="2">← Kembali</button>
+        <button type="button" class="btn btn-primary" data-next="4">Lanjut ke Refleksi →</button>
+      </div>
+    </section>
+
+    <!-- BABAK 5: REFLEKSI -->
+    <section class="card stage-panel hidden" data-stage="4" id="stage-4">
+      <h2>Refleksi Akhir</h2>
+      <p><strong>Prediksi awalmu:</strong> <span id="refPrediksiEcho">(Belum diisi)</span></p>
+      <label for="refChange">1. Apakah dugaanmu berubah setelah simulasi dan penjelasan? Mengapa?</label>
+      <textarea id="refChange" placeholder="Bandingkan prediksi awal dengan hasil pengamatanmu..."></textarea>
+
+      <label for="refDaily" style="margin-top:12px;">2. Bagaimana pewarisan sifat atau bioteknologi konvensional membantu ketahanan pangan di lingkungan sekitar kita?</label>
+      <textarea id="refDaily" placeholder="Hubungkan dengan pangan lokal, gizi keluarga, atau budidaya sekitar..."></textarea>
+
+      <div class="nav-footer">
+        <button type="button" class="btn btn-outline" data-next="3">← Kembali</button>
+        <button type="button" class="btn btn-accent" id="btnPdfBottom">Unduh Laporan PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI TERPUSAT (MUDAH DIEDIT GURU)
+    // =========================================================================
+    const APP_CONFIG = {
+      school: "SMP Negeri 10 Jember",
+      subject: "IPA • Kelas 9 Fase D",
+      topic: "Pewarisan Sifat dan Bioteknologi",
+      storageKey: "mpi_pewarisan_bioteknologi_smpn10jember_v1",
+      stages: [
+        "1. Pemantik",
+        "2. Eksplorasi",
+        "3. Penjelasan",
+        "4. Penerapan",
+        "5. Refleksi"
+      ],
+      mascots: {
+        doctorName: "Dokter Genetika",
+        doctorIntro: "Saya membantu menelaah bagaimana DNA, gen, dan alel diwariskan dari induk ke keturunan.",
+        nutritionistName: "Ahli Gizi Pangan Lokal",
+        nutritionistIntro: "Saya membantu melihat bagaimana fermentasi pangan lokal meningkatkan nilai gizi dan ketahanan pangan."
+      },
+      pemantik: {
+        title: "Mengapa Anak Bisa Mirip Orang Tua Tapi Tidak 100% Sama?",
+        phenomenon: "Di sekitar SMP Negeri 10 Jember, dua kakak-adik dari orang tua yang sama bisa memiliki kemiripan ciri fisik sekaligus perbedaan detail, sementara warga juga mengolah bahan pangan lokal menjadi produk fermentasi bergizi.",
+        question: "Menurutmu, mengapa keturunan bisa mirip induk tetapi tetap memunculkan variasi, dan bagaimana peran mikroorganisme pada pangan fermentasi?"
+      },
+      simLabels: {
+        dominant: "Fenotipe Dominan (satuan: individu)",
+        recessive: "Fenotipe Resesif (satuan: individu)"
+      },
+      concepts: [
+        {
+          heading: "1. Kromosom, DNA, dan Gen",
+          body: "Kromosom membawa untaian DNA di dalam inti sel; gen adalah bagian DNA yang menyandi sifat tertentu dan berpasangan sebagai alel.",
+          misconception: "Ternyata gen bukan benda terpisah dari DNA, melainkan segmen fungsional pada molekul DNA yang terkemas dalam kromosom."
+        },
+        {
+          heading: "2. Hukum Mendel & Peluang Keturunan",
+          body: "Hukum I Mendel (segregasi) menyatakan pasangan alel terpisah saat pembentukan gamet; Hukum II Mendel (asortasi bebas) menjelaskan pemilahan alel sifat berbeda secara bebas.",
+          misconception: "Ternyata rasio Mendel menunjukkan peluang teoretis; pada sampel kecil (misalnya 10 individu), hasil acak bisa menyimpang dari rasio rata-rata."
+        },
+        {
+          heading: "3. Bioteknologi Konvensional vs. Modern",
+          body: "Bioteknologi konvensional memanfaatkan mikroorganisme (seperti kapang Rhizopus pada tempe atau ragi/bakteri fermentasi) secara langsung, sedangkan bioteknologi modern melibatkan rekayasa genetika, kultur jaringan, atau organisme transgenik.",
+          misconception: "Ternyata tidak semua bioteknologi memakai rekayasa genetika canggih; fermentasi pangan rumahan/lokal juga termasuk bioteknologi."
+        }
+      ],
+      challenges: [
+        {
+          id: "q1",
+          prompt: "Tantangan 1 (Genetika): Dua induk heterozigot (Bb × Bb) disilangkan. Jika muncul 40 keturunan pada data simulasi, berapa perkiraan jumlah keturunan berfenotipe resesif (bb) secara teoretis?",
+          options: [
+            { value: "10", label: "10 individu (sekitar 25%)" },
+            { value: "30", label: "30 individu (sekitar 75%)" },
+            { value: "40", label: "40 individu (100%)" }
+          ],
+          correct: "10",
+          explanationOk: "Tepat. Pada persilangan Bb × Bb, peluang genotipe bb adalah 1/4 (25%). Dari 40 individu, perkiraan teoretisnya adalah 1/4 × 40 = 10 individu.",
+          explanationErr: "Kurang tepat. Pasangan gamet dari Bb × Bb menghasilkan rasio genotipe 1 BB : 2 Bb : 1 bb, sehingga peluang bb adalah 1/4 (25%) dari total keturunan."
+        },
+        {
+          id: "q2",
+          prompt: "Tantangan 2 (Bioteknologi & Gizi): Kelompok siswa ingin membuat produk pangan fermentasi sederhana untuk ketahanan pangan lokal. Langkah mana yang paling tepat?",
+          options: [
+            { value: "a", label: "Memanfaatkan mikroorganisme fermentasi yang sesuai dan menjaga kebersihan proses" },
+            { value: "b", label: "Menyisipkan gen hewan ke tanaman secara acak tanpa uji keamanan hayati" },
+            { value: "c", label: "Menghilangkan seluruh mikroba agar fermentasi tetap terjadi" }
+          ],
+          correct: "a",
+          explanationOk: "Benar. Bioteknologi konvensional mengandalkan aktivitas mikroorganisme yang tepat pada kondisi higienis agar kualitas gizi dan keamanan pangan terjaga.",
+          explanationErr: "Belum tepat. Proses fermentasi membutuhkan mikroorganisme yang sesuai serta pengendalian kebersihan agar produk aman dikonsumsi."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // STATE & PERSISTENCE
+    // =========================================================================
+    const defaultState = {
+      stage: 0,
+      studentName: "",
+      studentClass: "",
+      prediction: "",
+      simResult: null,
+      answers: {},
+      refChange: "",
+      refDaily: "",
+      updatedAt: ""
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(APP_CONFIG.storageKey);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch (err) {
+        return { ...defaultState };
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      state.updatedAt = new Date().toLocaleString("id-ID");
+      try {
+        localStorage.setItem(APP_CONFIG.storageKey, JSON.stringify(state));
+        document.getElementById("saveStatus").textContent = "Tersimpan (" + state.updatedAt + ")";
+      } catch (err) {
+        document.getElementById("saveStatus").textContent = "Mode tanpa penyimpanan lokal";
+      }
+    }
+
+    // =========================================================================
+    // RENDER KONTEN DARI KONFIGURASI
+    // =========================================================================
+    function initContent() {
+      document.getElementById("schoolHeader").textContent =
+        `${APP_CONFIG.school} • ${APP_CONFIG.subject} • ${APP_CONFIG.topic}`;
+      document.getElementById("docName").textContent = APP_CONFIG.mascots.doctorName;
+      document.getElementById("docMsg").textContent = APP_CONFIG.mascots.doctorIntro;
+      document.getElementById("nutriName").textContent = APP_CONFIG.mascots.nutritionistName;
+      document.getElementById("nutriMsg").textContent = APP_CONFIG.mascots.nutritionistIntro;
+
+      document.getElementById("s0Title").textContent = APP_CONFIG.pemantik.title;
+      document.getElementById("s0Phenomenon").textContent = APP_CONFIG.pemantik.phenomenon;
+      document.getElementById("s0Question").textContent = APP_CONFIG.pemantik.question;
+
+      document.getElementById("s1Title").textContent = "Eksplorasi: Simulasi Peluang Pewarisan Sifat";
+      document.getElementById("s1Desc").textContent =
+        "Ubah genotipe induk dan jumlah sampel uji, lalu amati distribusi keturunan dominan dan resesif.";
+
+      const conceptContainer = document.getElementById("conceptBlocks");
+      conceptContainer.innerHTML = APP_CONFIG.concepts.map(c => `
+        <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #E2E8F0;">
+          <h3 style="margin:0 0 6px;font-size:1rem;">${c.heading}</h3>
+          <p style="margin:0 0 6px;">${c.body}</p>
+          <p style="margin:0;color:#0F766E;font-weight:600;">${c.misconception}</p>
+        </div>
+      `).join("");
+
+      const challengeContainer = document.getElementById("challengeContainer");
+      challengeContainer.innerHTML = APP_CONFIG.challenges.map((q, idx) => `
+        <div style="margin-bottom:18px;padding:14px;border:1px solid #E2E8F0;border-radius:12px;">
+          <p style="margin:0 0 10px;font-weight:700;">${q.prompt}</p>
+          ${q.options.map((opt, oIdx) => {
+            const inputId = `${q.id}_opt_${oIdx}`;
+            const checked = state.answers[q.id] === opt.value ? "checked" : "";
+            return `
+              <div style="margin-bottom:6px;">
+                <input type="radio" name="${q.id}" id="${inputId}" value="${opt.value}" ${checked} />
+                <label for="${inputId}" style="display:inline;font-weight:500;cursor:pointer;">${opt.label}</label>
+              </div>
+            `;
+          }).join("")}
+          <div id="fb_${q.id}"></div>
+        </div>
+      `).join("");
+
+      APP_CONFIG.challenges.forEach(q => {
+        document.querySelectorAll(`input[name="${q.id}"]`).forEach(radio => {
+          radio.addEventListener("change", (e) => {
+            state.answers[q.id] = e.target.value;
+            renderChallengeFeedback(q);
+            saveState();
+          });
+        });
+        if (state.answers[q.id]) renderChallengeFeedback(q);
+      });
+
+      renderStepper();
+      syncInputsFromState();
+      if (state.simResult) renderSimResult(state.simResult);
+      showStage(state.stage);
+    }
+
+    function renderChallengeFeedback(q) {
+      const chosen = state.answers[q.id];
+      const target = document.getElementById(`fb_${q.id}`);
+      if (!chosen) { target.innerHTML = ""; return; }
+      const isOk = chosen === q.correct;
+      target.innerHTML = `
+        <div class="feedback ${isOk ? "ok" : "err"}">
+          <strong>${isOk ? "Penjelasan Tepat:" : "Mari Tinjau Kembali:"}</strong>
+          ${isOk ? q.explanationOk : q.explanationErr}
+        </div>
+      `;
+    }
+
+    function renderStepper() {
+      const stepper = document.getElementById("stepper");
+      stepper.innerHTML = APP_CONFIG.stages.map((label, idx) => `
+        <button type="button" class="step-btn" data-goto="${idx}" aria-current="${state.stage === idx ? "step" : "false"}">${label}</button>
+      `).join("");
+      stepper.querySelectorAll("[data-goto]").forEach(btn => {
+        btn.addEventListener("click", () => showStage(Number(btn.dataset.goto)));
+      });
+    }
+
+    function showStage(idx) {
+      state.stage = Math.max(0, Math.min(APP_CONFIG.stages.length - 1, idx));
+      document.querySelectorAll(".stage-panel").forEach(panel => {
+        panel.classList.toggle("hidden", Number(panel.dataset.stage) !== state.stage);
+      });
+      document.getElementById("refPrediksiEcho").textContent =
+        state.prediction.trim() ? state.prediction : "(Belum diisi)";
+      renderStepper();
+      saveState();
+    }
+
+    function syncInputsFromState() {
+      document.getElementById("studentName").value = state.studentName;
+      document.getElementById("studentClass").value = state.studentClass;
+      document.getElementById("prediksiInput").value = state.prediction;
+      document.getElementById("refChange").value = state.refChange;
+      document.getElementById("refDaily").value = state.refDaily;
+    }
+
+    // =========================================================================
+    // SIMULASI PERSILANGAN (DATA SIMULASI)
+    // =========================================================================
+    function pickAllele(genotype) {
+      const alleles = genotype.split("");
+      return alleles[Math.floor(Math.random() * alleles.length)];
+    }
+
+    function runSimulation() {
+      const pA = document.getElementById("parentA").value;
+      const pB = document.getElementById("parentB").value;
+      const n = Number(document.getElementById("sampleSize").value) || 40;
+
+      let domCount = 0;
+      let recCount = 0;
+
+      for (let i = 0; i < n; i++) {
+        const a1 = pickAllele(pA);
+        const a2 = pickAllele(pB);
+        if (a1 === "B" || a2 === "B") domCount++;
+        else recCount++;
+      }
+
+      const result = {
+        pA,
+        pB,
+        n,
+        domCount,
+        recCount,
+        domPct: Math.round((domCount / n) * 100),
+        recPct: Math.round((recCount / n) * 100)
+      };
+
+      state.simResult = result;
+      renderSimResult(result);
+      saveState();
+    }
+
+    function renderSimResult(res) {
+      document.getElementById("simSummary").innerHTML =
+        `Persilangan <strong>${res.pA} × ${res.pB}</strong> pada <strong>${res.n}</strong> individu menghasilkan ` +
+        `<strong>${res.domCount}</strong> dominan (${res.domPct}%) dan <strong>${res.recCount}</strong> resesif (${res.recPct}%).`;
+
+      document.getElementById("simBars").innerHTML = `
+        <div class="bar-row">
+          <span>${APP_CONFIG.simLabels.dominant}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${res.domPct}%"></div></div>
+          <span>${res.domCount} (${res.domPct}%)</span>
+        </div>
+        <div class="bar-row">
+          <span>${APP_CONFIG.simLabels.recessive}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${res.recPct}%;background:#D97706;"></div></div>
+          <span>${res.recCount} (${res.recPct}%)</span>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // EKSPOR PDF (jsPDF)
+    // =========================================================================
+    function computeScore() {
+      let correctCount = 0;
+      APP_CONFIG.challenges.forEach(q => {
+        if (state.answers[q.id] === q.correct) correctCount++;
+      });
+      return `${correctCount} / ${APP_CONFIG.challenges.length}`;
+    }
+
+    function downloadPdf() {
+      const jspdfLib = window.jspdf && window.jspdf.jsPDF;
+      if (!jspdfLib) {
+        alert("Pustaka PDF sedang tidak tersedia. Pastikan koneksi internet aktif lalu coba lagi.");
+        return;
+      }
+
+      const doc = new jspdfLib({ unit: "mm", format: "a4" });
+      const dateStr = new Date().toLocaleDateString("id-ID");
+      let y = 18;
+
+      doc.setFontSize(14);
+      doc.text("Laporan Aktivitas Siswa - " + APP_CONFIG.school, 14, y);
+      y += 7;
+      doc.setFontSize(10);
+      doc.text(`Topik: ${APP_CONFIG.topic} | Tanggal: ${dateStr}`, 14, y);
+      y += 6;
+      doc.text(`Nama: ${state.studentName || "-"} | Kelas: ${state.studentClass || "-"} | Skor Penerapan: ${computeScore()}`, 14, y);
+      y += 10;
+
+      const blocks = [
+        ["1. Prediksi Awal (Pemantik)", state.prediction || "-"],
+        ["2. Hasil Eksplorasi (Data Simulasi)", state.simResult
+          ? `${state.simResult.pA} x ${state.simResult.pB} (n=${state.simResult.n}): Dominan ${state.simResult.domCount}, Resesif ${state.simResult.recCount}`
+          : "-"],
+        ["3. Refleksi Perubahan Dugaan", state.refChange || "-"],
+        ["4. Refleksi Ketahanan Pangan Sehari-hari", state.refDaily || "-"]
+      ];
+
+      blocks.forEach(([title, content]) => {
+        doc.setFont(undefined, "bold");
+        doc.text(title, 14, y);
+        y += 5;
+        doc.setFont(undefined, "normal");
+        const lines = doc.splitTextToSize(content, 180);
+        doc.text(lines, 14, y);
+        y += lines.length * 5 + 5;
+      });
+
+      doc.save("laporan-pewarisan-bioteknologi.pdf");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    ["studentName", "studentClass", "prediksiInput", "refChange", "refDaily"].forEach(id => {
+      document.getElementById(id).addEventListener("input", (e) => {
+        const val = e.target.value;
+        if (id === "studentName") state.studentName = val;
+        if (id === "studentClass") state.studentClass = val;
+        if (id === "prediksiInput") state.prediction = val;
+        if (id === "refChange") state.refChange = val;
+        if (id === "refDaily") state.refDaily = val;
+        saveState();
+      });
+    });
+
+    document.querySelectorAll("[data-next]").forEach(btn => {
+      btn.addEventListener("click", () => showStage(Number(btn.dataset.next)));
+    });
+
+    document.getElementById("btnRunSim").addEventListener("click", runSimulation);
+    document.getElementById("btnPdf").addEventListener("click", downloadPdf);
+    document.getElementById("btnPdfBottom").addEventListener("click", downloadPdf);
+    document.getElementById("btnReset").addEventListener("click", () => {
+      state = { ...defaultState };
+      saveState();
+      initContent();
+    });
+
+    initContent();
+  </script>
+</body>
+</html>
