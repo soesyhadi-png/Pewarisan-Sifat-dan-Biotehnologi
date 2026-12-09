@@ -1,37 +1,55 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Genotype } from '../types/learning';
 
-export const DoctorAvatar: React.FC = () => (
-  <svg
-    viewBox="0 0 48 48"
-    className="w-11 h-11 shrink-0"
-    aria-hidden="true"
-  >
-    <rect width="48" height="48" rx="12" fill="#F0FDFA" stroke="#99F6E4" strokeWidth="1.5" />
-    <path
-      d="M17 12c0 6 14 6 14 12s-14 6-14 12"
-      fill="none"
-      stroke="#0F766E"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-    />
-    <path
-      d="M31 12c0 6-14 6-14 12s14 6 14 12"
-      fill="none"
-      stroke="#0D9488"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-    />
-    <line x1="19" y1="15" x2="29" y2="15" stroke="#0F766E" strokeWidth="1.6" strokeLinecap="round" />
-    <line x1="19" y1="24" x2="29" y2="24" stroke="#D97706" strokeWidth="2" strokeLinecap="round" />
-    <line x1="19" y1="33" x2="29" y2="33" stroke="#0F766E" strokeWidth="1.6" strokeLinecap="round" />
-  </svg>
-);
+const DOCTOR_AVATAR_SRC =
+  '/assets/aistudio/Gemini_Generated_Image_ggunj6ggunj6ggun_fffe3756.jfif';
+
+export const DoctorAvatar: React.FC = () => {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (imgFailed) {
+    return (
+      <svg
+        viewBox="0 0 48 48"
+        className="w-12 h-12 shrink-0 rounded-xl"
+        aria-hidden="true"
+      >
+        <rect width="48" height="48" rx="12" fill="#F0FDFA" stroke="#99F6E4" strokeWidth="1.5" />
+        <path
+          d="M17 12c0 6 14 6 14 12s-14 6-14 12"
+          fill="none"
+          stroke="#0F766E"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
+        <path
+          d="M31 12c0 6-14 6-14 12s14 6 14 12"
+          fill="none"
+          stroke="#0D9488"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <div className="w-12 h-12 shrink-0 rounded-xl overflow-hidden border border-teal-200 bg-teal-50">
+      <img
+        src={DOCTOR_AVATAR_SRC}
+        alt="Ikon Dokter Genetika"
+        referrerPolicy="no-referrer"
+        onError={() => setImgFailed(true)}
+        className="w-full h-full object-cover object-top"
+      />
+    </div>
+  );
+};
 
 export const NutritionistAvatar: React.FC = () => (
   <svg
     viewBox="0 0 48 48"
-    className="w-11 h-11 shrink-0"
+    className="w-12 h-12 shrink-0"
     aria-hidden="true"
   >
     <rect width="48" height="48" rx="12" fill="#FFFBEB" stroke="#FDE68A" strokeWidth="1.5" />

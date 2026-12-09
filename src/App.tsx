@@ -17,7 +17,7 @@ import { SimulationResult, StageIndex, StudentState } from './types/learning';
 import { generateStudentPdf } from './utils/pdfReport';
 
 const BACKGROUND_MUSIC_SRC =
-  '/assets/aistudio/Zavyre_-_Don_t_Let_Go__Karaoke__92df653d.mp3';
+  '/assets/aistudio/Queen_-_We_Are_The_Champions__Karaoke_Version__bbfe767e.mp3';
 
 const DEFAULT_STATE: StudentState = {
   stage: 0,
@@ -93,10 +93,12 @@ export default function App() {
 
     window.addEventListener('pointerdown', handleFirstGesture, { once: true });
     window.addEventListener('keydown', handleFirstGesture, { once: true });
+    window.addEventListener('touchstart', handleFirstGesture, { once: true });
 
     return () => {
       window.removeEventListener('pointerdown', handleFirstGesture);
       window.removeEventListener('keydown', handleFirstGesture);
+      window.removeEventListener('touchstart', handleFirstGesture);
     };
   }, []);
 
@@ -156,9 +158,19 @@ export default function App() {
       <audio
         ref={audioRef}
         src={BACKGROUND_MUSIC_SRC}
+        autoPlay
         loop
         preload="auto"
         aria-hidden="true"
+        onPlay={() => setIsMusicPlaying(true)}
+        onPause={() => setIsMusicPlaying(false)}
+        onEnded={() => {
+          const audio = audioRef.current;
+          if (audio && !userPausedRef.current) {
+            audio.currentTime = 0;
+            audio.play().catch(() => {});
+          }
+        }}
       />
 
       <TopBar
